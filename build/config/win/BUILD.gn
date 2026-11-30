@@ -98,7 +98,14 @@ config("windows_config") {
       "_CRT_NONSTDC_NO_WARNINGS",
       # Windows versions prior to 7 only support PSAPI level 1.
       "PSAPI_VERSION=1",
+      # These are required for ATL to use XP-safe versions of its internal functions.
+      "_ATL_XP_TARGETING"
     ]
+    if (use_clang_cl) {
+      # In clang-cl mode, we may be using the official Windows headers,
+      # in which case we should define this for the same reason above for ATL on XP.
+      defines += [ "_USING_V110_SDK71_" ]
+    }
   } else {
     defines += [ "PSAPI_VERSION=2" ]
   }

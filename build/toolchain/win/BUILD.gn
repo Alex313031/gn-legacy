@@ -207,7 +207,7 @@ toolchain("mingw") {
 
     if (use_pdbs) {
       # Emit a standalone .pdb for the DLL too (see the link tool above).
-      pdbfile = "{{output_dir}}/{{target_output_name}}.pdb"
+      pdbfile = "$sofile.pdb"
       command = "$LD -shared {{ldflags}} @$rspfile -o $sofile {{solibs}} {{libs}} $os_specific_option -Wl,--pdb=$pdbfile"
       outputs = [
         sofile,
@@ -223,6 +223,12 @@ toolchain("mingw") {
     }
     link_output = sofile
     depend_output = sofile
+
+    # lld leaves the import library alone when what it would write is what is
+    # already there, so that what links against the DLL is not rebuilt for
+    # nothing. Its date then stays older than the objects, and without this
+    # Ninja takes the DLL for out of date and links it again on every build.
+    restat = true
   }
 
   tool("rc") {
@@ -255,7 +261,11 @@ toolchain("mingw") {
       # //build/config/win:windows_config) into a standalone .pdb next to the
       # binary. --pdb is an lld GNU-driver extension; the objects must carry
       # CodeView or the .pdb comes out empty.
-      pdbfile = "{{output_dir}}/{{target_output_name}}.pdb"
+      #
+      # Named after the whole file name, foo.exe.pdb, not foo.pdb: a project
+      # may build foo.exe and foo.dll (7-Zip has 7za.exe and 7za.dll, and
+      # 7z.exe, 7z.dll and 7z.sfx), and they cannot share one .pdb.
+      pdbfile = "$outfile.pdb"
       command = "$LD {{ldflags}} @$rspfile -o $outfile {{solibs}} {{libs}} -Wl,--pdb=$pdbfile"
       outputs = [
         outfile,

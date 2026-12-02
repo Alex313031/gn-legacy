@@ -17,11 +17,11 @@ try() { "$@" || die "${RED}Failed $*"; }
 
 # Edit below 3 lines to update toolchains
 GN_VER="2026.11xp"
-NINJA_VER="v1.13.2xp6"
+NINJA_VER="v1.13.3"
 MINGW_VER="20261108"
 
 # Bump script version here
-SCRIPTVER="1.1.1"
+SCRIPTVER="1.1.2"
 
 # Name of file
 SCRIPTNAME=$(basename "$0")
@@ -79,7 +79,7 @@ GN_LINUX_ARM64="gn_linux_arm64.zip"
 GN_WIN_X86="gn_win32.zip"
 GN_WIN_X64="gn_win64.zip"
 NINJA_LINUX_X86="ninja_linux_i386.zip"
-NINJA_LINUX_X64="ninja_linux.zip"
+NINJA_LINUX_X64="ninja_linux_x64.zip"
 NINJA_LINUX_ARM64="ninja_linux_arm64.zip"
 NINJA_WIN_X86="ninja_win32.zip"
 NINJA_WIN_X64="ninja_win64.zip"

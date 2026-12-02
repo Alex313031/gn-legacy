@@ -18,10 +18,10 @@ use_relative_paths = True
 # Custom Flags, can be overridden in .gclient "custom_vars" section.
 vars = {
   # GN source repo version
-  'gn_version': '8937f0c4293e33f3e0e50f5090942448ec36f37f',
+  'gn_version': 'b3b6a75f8fe7cf839632b7c1da6c43d163fbc27c',
 
   # Ninja source repo version
-  'ninja_version': 'd46ebd85fab096effcaca0f33a541d01b9fae2b7',
+  'ninja_version': '733d2622ddb1770554c5b3c8396ecb8cc077c76b',
 
   # MinGW source repo version
   'mingw_version': '8c8fad727c50b25838bc587142bd7745e36b4fd4',

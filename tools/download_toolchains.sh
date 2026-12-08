@@ -17,11 +17,11 @@ try() { "$@" || die "${RED}Failed $*"; }
 
 # Edit below 3 lines to update toolchains
 GN_VER="2026.11xp"
-NINJA_VER="v1.13.3"
+NINJA_VER="v1.13.4"
 MINGW_VER="20261108"
 
 # Bump script version here
-SCRIPTVER="1.1.2"
+SCRIPTVER="1.1.3"
 
 # Name of file
 SCRIPTNAME=$(basename "$0")

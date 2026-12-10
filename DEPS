@@ -18,13 +18,13 @@ use_relative_paths = True
 # Custom Flags, can be overridden in .gclient "custom_vars" section.
 vars = {
   # GN source repo version
-  'gn_version': '1852a13663fd15c66936e95d26c4383f58c33cbd',
+  'gn_version': 'f79a0f1b15ec73cd90c8a3402158be1d24cff818',
 
   # Ninja source repo version
-  'ninja_version': 'c289e9b07376c4c509262af6050101b38cf22984',
+  'ninja_version': 'acd9fd5c4ce98efdf1d60973e6244dbdc7c92646',
 
   # MinGW source repo version
-  'mingw_version': '8c8fad727c50b25838bc587142bd7745e36b4fd4',
+  'mingw_version': 'bb0c3acb4da7810b1a6468e33c05a6f4ad9fafb9',
 
   # Whether to download sources used to build MinGW/GN/Ninja itself to tools/src
   'download_toolchain_sources': 'True',

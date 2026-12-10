@@ -16,9 +16,9 @@ die()  { yell "${RED}$* ${c0}"; exit 1; }
 try() { "$@" || die "${RED}Failed $*"; }
 
 # Edit below 3 lines to update toolchains
-GN_VER="2026.11xp"
+GN_VER="2026.12xp"
 NINJA_VER="v1.13.4"
-MINGW_VER="20261108"
+MINGW_VER="20261209"
 
 # Bump script version here
 SCRIPTVER="1.1.3"

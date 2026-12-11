@@ -21,7 +21,7 @@ NINJA_VER="v1.13.4"
 MINGW_VER="20261209"
 
 # Bump script version here
-SCRIPTVER="1.1.3"
+SCRIPTVER="1.1.4"
 
 # Name of file
 SCRIPTNAME=$(basename "$0")
@@ -47,6 +47,28 @@ TOOLS_PATH="${HERE}"
 MINGW_LINUX_PATH="${TOOLS_PATH}/mingw/linux"
 MINGW_WIN32_PATH="${TOOLS_PATH}/mingw/win"
 TMP_DOWN_PATH="${HERE}/TMP_"
+
+# Unpack a toolchain zip, replacing any previous copy of that toolchain instead
+# of extracting over it. A plain `unzip -o` only overwrites files that still
+# exist in the new zip, so headers a newer toolchain no longer ships would stay
+# behind -- e.g. libc++ 22's c++/v1/ctype.h surviving into an LLVM 23 install,
+# which makes every <cctype> include fail with "If libc++ starts defining
+# <ctype.h>...". Each zip holds one top-level directory (i586, x64_llvm, ...);
+# remove exactly that directory first.
+# $1 = zip file, $2 = destination directory
+UnpackToolchain() {
+  _zip="$1"; _dest="$2"
+  for _top in $(unzip -Z1 "$_zip" | sed 's|/.*||' | sort -u); do
+    case "$_top" in
+      ""|.|..|*[!A-Za-z0-9_-]*) die "${RED}Unexpected top-level entry '$_top' in $_zip" ;;
+    esac
+    if [ -d "$_dest/$_top" ]; then
+      printf "Removing previous $_dest/$_top\n"
+      try rm -rf "$_dest/$_top"
+    fi
+  done
+  try unzip -o "$_zip" -d "$_dest"
+}
 
 export PATH="${TOOLS_PATH}:$PATH"
 
@@ -197,27 +219,27 @@ DownloadMinGWLinux () {
 
   # Unpack zips
   printf "${GRE}Unzipping ${LINUX_GCC_I586}... ${c0}\n"
-  try unzip -o "$TMP_DOWN_PATH/${LINUX_GCC_I586}" -d "${MINGW_LINUX_PATH}"
+  UnpackToolchain "$TMP_DOWN_PATH/${LINUX_GCC_I586}" "${MINGW_LINUX_PATH}"
   printf "${GRE}Unzipping ${LINUX_GCC_I686}... ${c0}\n"
-  try unzip -o "$TMP_DOWN_PATH/${LINUX_GCC_I686}" -d "${MINGW_LINUX_PATH}"
+  UnpackToolchain "$TMP_DOWN_PATH/${LINUX_GCC_I686}" "${MINGW_LINUX_PATH}"
   if [ ! "$DOWNLOAD_I386" ]; then
     printf "${GRE}Unzipping ${LINUX_GCC_X64}... ${c0}\n"
-    try unzip -o "$TMP_DOWN_PATH/${LINUX_GCC_X64}" -d "${MINGW_LINUX_PATH}"
+    UnpackToolchain "$TMP_DOWN_PATH/${LINUX_GCC_X64}" "${MINGW_LINUX_PATH}"
   fi
   # LLVM zips
   if [ ! "$SKIP_LLVM" ]; then
     printf "${GRE}Unzipping ${LINUX_LLVM_I586}... ${c0}\n"
-    try unzip -o "$TMP_DOWN_PATH/${LINUX_LLVM_I586}" -d "${MINGW_LINUX_PATH}"
+    UnpackToolchain "$TMP_DOWN_PATH/${LINUX_LLVM_I586}" "${MINGW_LINUX_PATH}"
     printf "${GRE}Unzipping ${LINUX_LLVM_I686}... ${c0}\n"
-    try unzip -o "$TMP_DOWN_PATH/${LINUX_LLVM_I686}" -d "${MINGW_LINUX_PATH}"
+    UnpackToolchain "$TMP_DOWN_PATH/${LINUX_LLVM_I686}" "${MINGW_LINUX_PATH}"
     if [ ! "$DOWNLOAD_I386" ]; then
       printf "${GRE}Unzipping ${LINUX_LLVM_X64}... ${c0}\n"
-      try unzip -o "$TMP_DOWN_PATH/${LINUX_LLVM_X64}" -d "${MINGW_LINUX_PATH}"
+      UnpackToolchain "$TMP_DOWN_PATH/${LINUX_LLVM_X64}" "${MINGW_LINUX_PATH}"
     fi
   fi
   if [ "$DOWNLOAD_ARM64" == "1" ]; then
     printf "${GRE}Unzipping ${LINUX_LLVM_ARM64}... ${c0}\n"
-    try unzip -o "$TMP_DOWN_PATH/${LINUX_LLVM_ARM64}" -d "${MINGW_LINUX_PATH}"
+    UnpackToolchain "$TMP_DOWN_PATH/${LINUX_LLVM_ARM64}" "${MINGW_LINUX_PATH}"
   fi
 }
 
@@ -254,27 +276,27 @@ DownloadMinGWWindows () {
 
   # Unpack zips
   printf "${GRE}Unzipping ${WIN_GCC_I586}... ${c0}\n"
-  try unzip -o "$TMP_DOWN_PATH/${WIN_GCC_I586}" -d "${MINGW_WIN32_PATH}"
+  UnpackToolchain "$TMP_DOWN_PATH/${WIN_GCC_I586}" "${MINGW_WIN32_PATH}"
   printf "${GRE}Unzipping ${WIN_GCC_I686}... ${c0}\n"
-  try unzip -o "$TMP_DOWN_PATH/${WIN_GCC_I686}" -d "${MINGW_WIN32_PATH}"
+  UnpackToolchain "$TMP_DOWN_PATH/${WIN_GCC_I686}" "${MINGW_WIN32_PATH}"
   if [ ! "$DOWNLOAD_I386" ]; then
     printf "${GRE}Unzipping ${WIN_GCC_X64}... ${c0}\n"
-    try unzip -o "$TMP_DOWN_PATH/${WIN_GCC_X64}" -d "${MINGW_WIN32_PATH}"
+    UnpackToolchain "$TMP_DOWN_PATH/${WIN_GCC_X64}" "${MINGW_WIN32_PATH}"
   fi
   # LLVM zips
   if [ ! "$SKIP_LLVM" ]; then
     printf "${GRE}Unzipping ${WIN_LLVM_I586}... ${c0}\n"
-    try unzip -o "$TMP_DOWN_PATH/${WIN_LLVM_I586}" -d "${MINGW_WIN32_PATH}"
+    UnpackToolchain "$TMP_DOWN_PATH/${WIN_LLVM_I586}" "${MINGW_WIN32_PATH}"
     printf "${GRE}Unzipping ${WIN_LLVM_I686}... ${c0}\n"
-    try unzip -o "$TMP_DOWN_PATH/${WIN_LLVM_I686}" -d "${MINGW_WIN32_PATH}"
+    UnpackToolchain "$TMP_DOWN_PATH/${WIN_LLVM_I686}" "${MINGW_WIN32_PATH}"
     if [ ! "$DOWNLOAD_I386" ]; then
       printf "${GRE}Unzipping ${WIN_LLVM_X64}... ${c0}\n"
-      try unzip -o "$TMP_DOWN_PATH/${WIN_LLVM_X64}" -d "${MINGW_WIN32_PATH}"
+      UnpackToolchain "$TMP_DOWN_PATH/${WIN_LLVM_X64}" "${MINGW_WIN32_PATH}"
     fi
   fi
   if [ "$DOWNLOAD_ARM64" == "1" ]; then
     printf "${GRE}Unzipping ${WIN_LLVM_ARM64}... ${c0}\n"
-    try unzip -o "$TMP_DOWN_PATH/${WIN_LLVM_ARM64}" -d "${MINGW_WIN32_PATH}"
+    UnpackToolchain "$TMP_DOWN_PATH/${WIN_LLVM_ARM64}" "${MINGW_WIN32_PATH}"
   fi
 }
 

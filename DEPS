@@ -61,7 +61,7 @@ deps = {
   # Only download win32 sources if download_sources == True
   'src/gmp-ninja': {
     # GN/Ninja port of the GMP library, useful in it's own right and for testing advanced GN configs.
-    'url': 'https://github.com/Alex313031/gmp-ninja.git' + '@' + '151bbbbf033e5479352b133b0e1eaee93d6b6fd8',
+    'url': 'https://github.com/Alex313031/gmp-ninja.git' + '@' + '223df7c767b40655e2c41de3328a7cc0c69e141a',
     'condition': 'download_sources',
   },
 }

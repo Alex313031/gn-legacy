@@ -18,7 +18,7 @@ try() { "$@" || die "${RED}Failed $*"; }
 # Edit below 3 lines to update toolchains
 GN_VER="2026.12xp"
 NINJA_VER="v1.13.4"
-MINGW_VER="20261209"
+MINGW_VER="20261211"
 
 # Bump script version here
 SCRIPTVER="1.1.4"

@@ -18,13 +18,13 @@ use_relative_paths = True
 # Custom Flags, can be overridden in .gclient "custom_vars" section.
 vars = {
   # GN source repo version
-  'gn_version': 'f79a0f1b15ec73cd90c8a3402158be1d24cff818',
+  'gn_version': '4566fb1266011cf49c5167148425319bde4aa531',
 
   # Ninja source repo version
   'ninja_version': 'acd9fd5c4ce98efdf1d60973e6244dbdc7c92646',
 
   # MinGW source repo version
-  'mingw_version': 'bb0c3acb4da7810b1a6468e33c05a6f4ad9fafb9',
+  'mingw_version': 'c185ad829e97ce6114f2d8f1bd9721eb33ee71bb',
 
   # Whether to download sources used to build MinGW/GN/Ninja itself to tools/src
   'download_toolchain_sources': 'True',
@@ -61,7 +61,7 @@ deps = {
   # Only download win32 sources if download_sources == True
   'src/gmp-ninja': {
     # GN/Ninja port of the GMP library, useful in it's own right and for testing advanced GN configs.
-    'url': 'https://github.com/Alex313031/gmp-ninja.git' + '@' + '223df7c767b40655e2c41de3328a7cc0c69e141a',
+    'url': 'https://github.com/Alex313031/gmp-ninja.git' + '@' + 'c42407fa525cffe329067aca298d07c0d990b15d',
     'condition': 'download_sources',
   },
 }

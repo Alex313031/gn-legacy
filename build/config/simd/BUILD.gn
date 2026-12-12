@@ -13,9 +13,11 @@ march = ""
 
 if (cpu_march == "") {
   if (current_cpu == "x86") {
-    if (is_winnt || use_x87) {
+    if (use_x87 || (is_winnt && !use_mmx)) {
       march = "i586"
     } else if (use_mmx && !use_sse && !use_sse2) {
+      # MMX only. These builds use the i586 toolchain (the i686 one has an SSE
+      # runtime), whose runtime has no CMOV, so stay on the Pentium MMX.
       march = "pentium-mmx"
     } else if (use_sse && !use_sse2) {
       march = "pentium3"

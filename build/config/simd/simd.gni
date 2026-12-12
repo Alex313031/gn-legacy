@@ -24,7 +24,9 @@ declare_args() {
   ## you would add use_avx, etc.
 
   # SSE The first iteration of SSE, introduced with Pentium 3/Athlon XP
-  # Used in i686 mode, best for Windows 2000.
+  # On by default for every 32-bit target except Windows NT 4.0, matching the
+  # i686 MinGW toolchain's own baseline (Pentium III). NT 4.0 builds use the
+  # i586 toolchain instead, which has no SSE.
   use_sse = current_cpu == "x86" && !is_winnt
 
   # SSE2
@@ -115,9 +117,12 @@ declare_args() {
   # MMX, introduced with the Pentium MMX; only when no SSE level is on.
   # The current_cpu guard keeps it (and use_x87 below) false on x64/arm64,
   # where "no SSE" would otherwise wrongly select MMX/x87.
-  # This is the max target for Windows NT 4.0
-  use_mmx = current_cpu == "x86" && !use_sse && !use_sse2 && !use_sse3 &&
-            !use_sse41 && !use_sse42
+  # Off by default for Windows NT 4.0, whose i586 toolchain has no MMX (plain
+  # Pentium, see use_x87); set use_mmx = true there to target the Pentium MMX.
+  # Elsewhere it only comes on if use_sse is turned off by hand; such MMX-only
+  # builds use the i586 toolchain too, since the i686 runtime needs SSE.
+  use_mmx = current_cpu == "x86" && !is_winnt && !use_sse && !use_sse2 &&
+            !use_sse3 && !use_sse41 && !use_sse42
 }
 
 # Baseline i586, no SIMD, just pure x86 plus x87 floating point instructions.
@@ -188,6 +193,11 @@ if (use_fma && !use_avx) {
 
 if (use_aes && !use_avx) {
   print("WARNING: use_aes is true while use_avx is false. AES-NI requires AVX.")
+  print("")
+}
+
+if (is_winnt && !use_x87 && !use_mmx) {
+  print("WARNING: Windows NT 4.0 does not support SSE or AVX instructions!")
   print("")
 }
 

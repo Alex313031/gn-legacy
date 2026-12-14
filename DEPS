@@ -24,7 +24,7 @@ vars = {
   'ninja_version': 'acd9fd5c4ce98efdf1d60973e6244dbdc7c92646',
 
   # MinGW source repo version
-  'mingw_version': 'c185ad829e97ce6114f2d8f1bd9721eb33ee71bb',
+  'mingw_version': '6a4060ec6405395513ca8903c8dc236bace91268',
 
   # Whether to download sources used to build MinGW/GN/Ninja itself to tools/src
   'download_toolchain_sources': 'True',
